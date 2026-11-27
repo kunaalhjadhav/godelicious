@@ -8,8 +8,8 @@ const OTP_TTL_MINUTES = 10;
 // MSG91's Verify or Twilio Verify), so we generate and check the code
 // ourselves — same OtpCode table/logic as the original dev-mode fallback,
 // just wired to actually deliver via TextLocal in production.
-const USE_TEXTLOCAL = Boolean(process.env.TEXTLOCAL_API_KEY && process.env.TEXTLOCAL_SENDER);
 
+const USE_TEXTLOCAL = require("../services/sms.service").configured();
 if (!USE_TEXTLOCAL) {
   console.warn(
     "[otp] TEXTLOCAL_API_KEY / TEXTLOCAL_SENDER not set — falling back to a dev-only OTP mode " +
